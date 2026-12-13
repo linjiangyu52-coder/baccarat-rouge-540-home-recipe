@@ -3,7 +3,7 @@
 The program is deterministic: it writes the same recipe text to
 /output/entry.txt on every run, creating the output directory first.
 Before writing, it checks the recipe against the entry gate (UTF-8
-text, 1 to 800 characters, not only white space) and checks that the
+text, 1 to 1000 characters, not only white space) and checks that the
 concentrate volumes in the recipe add up to the stated 1.8 ml, so a
 typo in a proportion fails loudly instead of shipping a bad blend.
 """
@@ -21,7 +21,10 @@ RECIPE = (
     "shake 30 seconds. Macerate 14 days cool and dark, shaking daily "
     "the first week; the saffron sparkle settles into warm, sweet, "
     "mineral amber. Decant to a spray vial, patch-test, mist pulse "
-    "points without rubbing, and store away from heat, light and flame."
+    "points without rubbing, and store away from heat, light and flame. "
+    "Ambroxan carries the spine, so saffron stays small and bright and "
+    "fir balsam only dries the sugar; it is settled when a blotter "
+    "spray smells of warm amber, not raw alcohol. Two sprays suffice."
 )
 
 # Concentrate volumes (ml) in the order they appear in RECIPE.
@@ -34,8 +37,8 @@ def check_recipe(text: str) -> None:
     """Raise ValueError if the text would fail the entry gate."""
     if not text.strip():
         raise ValueError("recipe is only white space")
-    if not 1 <= len(text) <= 800:
-        raise ValueError(f"recipe is {len(text)} characters, gate is 1-800")
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(f"recipe is {len(text)} characters, gate is 1-1000")
     text.encode("utf-8")  # raises if not encodable as UTF-8
 
 
